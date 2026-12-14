@@ -1,16 +1,24 @@
 class Solution {
 public:
+    vector<int>dp;
+ 
+    int climb(int n){
+
+        if(n==0)return 1;
+        if(n<0)return 0;
+        
+        if(dp[n] != -1){
+            return dp[n];
+        }
+        int oneStep = climb(n-1);
+        int twoStep = climb(n-2);
+
+        return dp[n] = oneStep + twoStep;
+        
+    }
     int climbStairs(int n) {
-        vector<int>dp(n+1,-1);
-        auto innerFunction = [&](auto && self,int index){
-            if (index <= 1) {
-                return 1;
-            }
-            if(dp[index]!=-1){
-                return dp[index];
-            }
-            return dp[index] = self(self,index-1) + self(self,index-2);
-        };
-        return innerFunction(innerFunction,n);
+        dp.assign(n+1,-1);
+        return climb(n);
+        
     }
 };
